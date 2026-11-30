@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CallAqui</title>
+    <link rel="stylesheet" href="./style.css?v=5">
+</head>
+
+<body>
+    <div class="layout">
+        <nav class="rail">
+            <div class="logo" title="CallAqui">CA</div>
+            <div class="line"></div>
+            <div id="listaComunidades"></div><button class="server add-server" id="novaComunidade"
+                title="Criar comunidade" aria-label="Criar comunidade">+</button>
+        </nav>
+        <aside class="sidebar">
+            <h2 id="nomeComunidade">CallAqui</h2>
+            <div class="mobile-com"><select id="seletorComunidade" aria-label="Comunidade"></select><button
+                    id="novaComunidadeMobile" title="Criar comunidade">+</button></div>
+            <div class="channels"><button class="channel" id="abrirAmigos">♧ <span>Amigos</span></button><button
+                    class="channel" id="abrirFundo">◈ <span>Aparência</span></button>
+                <div class="channel-head"><small>⌄ CANAIS DE TEXTO</small><button id="novoGrupo" title="Criar grupo"
+                        aria-label="Criar grupo">+</button></div>
+                <div id="listaCanais"><button class="channel active" data-canal="geral">#
+                        <span>geral</span></button><button class="channel" data-canal="bate-papo">#
+                        <span>bate-papo</span></button><button class="channel" data-canal="projetos">#
+                        <span>projetos</span></button><button class="channel" data-canal="avisos">#
+                        <span>avisos</span></button></div>
+            </div>
+            <footer><button class="avatar" id="meAvatar" title="Editar foto de perfil"
+                    aria-label="Editar foto de perfil">?</button>
+                <div><b id="me">Visitante</b><small id="status">Desconectado</small></div><button id="conta"
+                    title="Minha conta">⚙</button><button id="sair" title="Sair">↪</button>
+            </footer>
+        </aside>
+        <main>
+            <header><b id="titulo"># geral</b><span>Conecte-se. Converse. Esteja presente.</span></header>
+            <section id="feed">
+                <div class="welcome">
+                    <div class="hash">#</div>
+                    <h1 id="welcome">Bem-vindo ao #geral!</h1>
+                    <p>Aqui começa a conversa no CallAqui.</p>
+                </div>
+                <ul id="mensagens" aria-live="polite"></ul>
+            </section>
+            <form id="chat"><input id="mensagem" maxlength="1000" placeholder="Conversar em #geral" autocomplete="off"
+                    required><button>Enviar ➤</button></form>
+            <div id="erro" role="status"></div>
+        </main>
+        <aside class="members">
+            <h3>ONLINE — <span id="count">0</span></h3>
+            <ul id="usuarios"></ul>
+        </aside>
+    </div>
+    <div class="overlay" id="entrada">
+        <form id="login">
+            <div class="logo">CA</div>
+            <h1>Bem-vindo ao CallAqui!</h1>
+            <p>Seu espaço para conversar e colaborar.</p><label for="nome">NOME DE USUÁRIO</label><input id="nome"
+                maxlength="30" placeholder="Como devemos chamar você?" required autocomplete="off"><button>Entrar no
+                CallAqui</button><small>Use um apelido. Não compartilhe dados pessoais.</small>
+        </form>
+    </div>
+    <dialog id="perfil">
+        <form method="dialog" class="modal">
+            <h2>Editar perfil</h2>
+            <div id="preview" class="avatar">?</div><label for="arquivoFoto">Escolher foto de perfil</label><input
+                id="arquivoFoto" type="file" accept="image/png,image/jpeg,image/webp">
+            <p id="fotoErro" role="status"></p><button type="button" id="salvarFoto">Salvar foto</button><button
+                type="button" id="removerFoto">Remover foto</button><button>Fechar</button>
+        </form>
+    </dialog>
+    <dialog id="grupoDialog">
+        <form id="grupoForm" class="modal">
+            <h2>Criar grupo</h2>
+            <p>O grupo será visível para todos no CallAqui.</p><label for="grupoNome">Nome do grupo</label><input
+                id="grupoNome" maxlength="30" required placeholder="Ex.: equipe-design">
+            <p id="grupoErro" role="status"></p><button>Criar grupo</button><button type="button"
+                id="cancelarGrupo">Cancelar</button>
+        </form>
+    </dialog>
+    <dialog id="amigosDialog">
+        <div class="modal">
+            <h2>Amigos</h2>
+            <p>Adicione participantes online e personalize seus apelidos.</p>
+            <div id="listaAmigos"></div><button onclick="this.closest('dialog').close()">Fechar</button>
+        </div>
+    </dialog>
+    <dialog id="contaDialog">
+        <form class="modal" id="contaForm">
+            <h2>Minha conta</h2><label for="contaNome">Nome de exibição</label><input id="contaNome" maxlength="30"
+                required><label for="bio">Sobre mim</label><textarea id="bio" maxlength="160"></textarea><label
+                for="presenca">Status</label><select id="presenca">
+                <option>Disponível</option>
+                <option>Ocupado</option>
+                <option>Ausente</option>
+            </select><button>Salvar alterações</button><button type="button" id="contaFoto">Editar foto de
+                perfil</button><button type="button" onclick="this.closest('dialog').close()">Cancelar</button>
+        </form>
+    </dialog>
+    <dialog id="fundoDialog">
+        <div class="modal">
+            <h2>Aparência</h2><label for="corFundo">Cor do chat</label><input type="color" id="corFundo"
+                value="#313338"><label for="imagemFundo">Imagem de fundo</label><input type="file" id="imagemFundo"
+                accept="image/jpeg,image/png,image/webp">
+            <p id="fundoErro" role="status"></p><button id="resetFundo">Restaurar padrão</button><button
+                onclick="this.closest('dialog').close()">Fechar</button>
+        </div>
+    </dialog>
+    <dialog id="comunidadeDialog">
+        <form id="comunidadeForm" class="modal">
+            <h2>Criar comunidade</h2>
+            <p>Crie um espaço público com seus próprios canais.</p><label for="comunidadeNome">Nome da
+                comunidade</label><input id="comunidadeNome" maxlength="30" required placeholder="Ex.: Turma de TI">
+            <p id="comunidadeErro" role="status"></p><button>Criar comunidade</button><button type="button"
+                id="cancelarComunidade">Cancelar</button>
+        </form>
+    </dialog>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./chat.js?v=5"></script>
+</body>
+
+</html>
